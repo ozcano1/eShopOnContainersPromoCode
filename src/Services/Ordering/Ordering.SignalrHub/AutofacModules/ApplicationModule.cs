@@ -15,6 +15,8 @@ public class ApplicationModule
 
         builder.RegisterAssemblyTypes(typeof(OrderStatusChangedToAwaitingValidationIntegrationEvent).GetTypeInfo().Assembly)
             .AsClosedTypesOf(typeof(IIntegrationEventHandler<>));
+        builder.RegisterAssemblyTypes(typeof(OrderStatusChangedToAwaitingCouponValidationIntegrationEvent).GetTypeInfo().Assembly)
+            .AsClosedTypesOf(typeof(IIntegrationEventHandler<>));
 
     }
 }

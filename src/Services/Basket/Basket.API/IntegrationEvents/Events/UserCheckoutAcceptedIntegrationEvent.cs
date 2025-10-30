@@ -33,11 +33,16 @@ public record UserCheckoutAcceptedIntegrationEvent : IntegrationEvent
     public Guid RequestId { get; init; }
 
     public CustomerBasket Basket { get; }
+    public string Coupon { get; set; }
+
+    public int Discount { get; set; }
 
     public UserCheckoutAcceptedIntegrationEvent(string userId, string userName, string city, string street,
         string state, string country, string zipCode, string cardNumber, string cardHolderName,
         DateTime cardExpiration, string cardSecurityNumber, int cardTypeId, string buyer, Guid requestId,
-        CustomerBasket basket)
+        CustomerBasket basket,
+            string coupon,
+            int discount)
     {
         UserId = userId;
         UserName = userName;
@@ -54,6 +59,8 @@ public record UserCheckoutAcceptedIntegrationEvent : IntegrationEvent
         Buyer = buyer;
         Basket = basket;
         RequestId = requestId;
+        Coupon = coupon;
+        Discount = discount;
     }
 
 }

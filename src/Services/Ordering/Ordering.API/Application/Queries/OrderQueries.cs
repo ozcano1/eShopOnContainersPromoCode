@@ -21,6 +21,8 @@ public class OrderQueries
                 @"select o.[Id] as ordernumber,o.OrderDate as date, o.Description as description,
                     o.Address_City as city, o.Address_Country as country, o.Address_State as state, o.Address_Street as street, o.Address_ZipCode as zipcode,
                     os.Name as status, 
+                        o.DiscountCode as coupon,
+                        o.Discount as discount,
                     oi.ProductName as productname, oi.Units as units, oi.UnitPrice as unitprice, oi.PictureUrl as pictureurl
                     FROM ordering.Orders o
                     LEFT JOIN ordering.Orderitems oi ON o.Id = oi.orderid 
@@ -76,6 +78,9 @@ public class OrderQueries
             zipcode = result[0].zipcode,
             country = result[0].country,
             orderitems = new List<Orderitem>(),
+            subtotal = 0,
+            coupon = result[0].coupon,
+            discount = result[0].discount ?? 0m,
             total = 0
         };
 
@@ -89,9 +94,13 @@ public class OrderQueries
                 pictureurl = item.pictureurl
             };
 
-            order.total += item.units * item.unitprice;
+            order.subtotal += item.units * item.unitprice;
             order.orderitems.Add(orderitem);
         }
+
+        order.total = order.discount < order.subtotal
+                ? order.subtotal - order.discount
+                : 0;
 
         return order;
     }

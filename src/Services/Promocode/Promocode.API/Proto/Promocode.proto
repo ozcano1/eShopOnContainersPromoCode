@@ -1,0 +1,19 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "GrpcPromocode";
+
+package PromocodeApi;
+
+
+service CouponProtoService {
+ rpc GetPromoCouponByCode(CouponRequest) returns (CouponResponse) {}
+}
+
+message CouponRequest {
+ string couponcodereq = 1;
+}
+
+message CouponResponse {
+ int32 discountresp = 1;
+ string couponcoderesp = 2;
+}

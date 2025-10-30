@@ -25,17 +25,24 @@ public class UrlsConfig
     {
         public static string GetOrderDraft() => "/api/v1/orders/draft";
     }
+	
+	public class CouponProtoOperations
+    {
+        public static string GetPromoCouponByCode() => "/api/v1/PromoCoupon/coupon/${code}";
+    }
 
     public string Basket { get; set; }
 
     public string Catalog { get; set; }
 
     public string Orders { get; set; }
-
+ 
     public string GrpcBasket { get; set; }
 
     public string GrpcCatalog { get; set; }
 
     public string GrpcOrdering { get; set; }
+
+    public string GrpcCouponProto { get; set; }
 }
 

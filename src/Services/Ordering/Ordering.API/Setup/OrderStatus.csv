@@ -1,6 +1,7 @@
 OrderStatus
 Submitted
 AwaitingValidation
+AwaitingCouponValidation
 StockConfirmed
 Paid
 Shipped

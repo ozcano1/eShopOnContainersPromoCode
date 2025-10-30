@@ -1,4 +1,7 @@
-﻿namespace Microsoft.eShopOnContainers.Web.Shopping.HttpAggregator;
+﻿
+using GrpcPromocode;
+
+namespace Microsoft.eShopOnContainers.Web.Shopping.HttpAggregator;
 
 public class Startup
 {
@@ -12,13 +15,16 @@ public class Startup
     // This method gets called by the runtime. Use this method to add services to the container.
     public void ConfigureServices(IServiceCollection services)
     {
-        services.AddHealthChecks()
+        var healthCheckBuilder = services.AddHealthChecks()
             .AddCheck("self", () => HealthCheckResult.Healthy())
             .AddUrlGroup(new Uri(Configuration["CatalogUrlHC"]), name: "catalogapi-check", tags: new string[] { "catalogapi" })
             .AddUrlGroup(new Uri(Configuration["OrderingUrlHC"]), name: "orderingapi-check", tags: new string[] { "orderingapi" })
             .AddUrlGroup(new Uri(Configuration["BasketUrlHC"]), name: "basketapi-check", tags: new string[] { "basketapi" })
             .AddUrlGroup(new Uri(Configuration["IdentityUrlHC"]), name: "identityapi-check", tags: new string[] { "identityapi" })
-            .AddUrlGroup(new Uri(Configuration["PaymentUrlHC"]), name: "paymentapi-check", tags: new string[] { "paymentapi" });
+            .AddUrlGroup(new Uri(Configuration["PaymentUrlHC"]), name: "paymentapi-check", tags: new string[] { "paymentapi" })
+            .AddUrlGroup(new Uri(Configuration["PromocodeUrlHC"]), name: "promocodeapi-check", tags: new string[] { "promocode" });
+
+  
 
         services.AddCustomMvc(Configuration)
             .AddCustomAuthentication(Configuration)
@@ -171,6 +177,7 @@ public static class ServiceCollectionExtensions
         services.AddTransient<GrpcExceptionInterceptor>();
 
         services.AddScoped<IBasketService, BasketService>();
+        services.AddScoped<IPromocodeService, PromoCouponService>();
 
         services.AddGrpcClient<Basket.BasketClient>((services, options) =>
         {
@@ -193,6 +200,14 @@ public static class ServiceCollectionExtensions
             var orderingApi = services.GetRequiredService<IOptions<UrlsConfig>>().Value.GrpcOrdering;
             options.Address = new Uri(orderingApi);
         }).AddInterceptor<GrpcExceptionInterceptor>();
+
+
+        services.AddGrpcClient<CouponProtoService.CouponProtoServiceClient>((services, options) =>
+        {
+            var couponProtoApi = services.GetRequiredService<IOptions<UrlsConfig>>().Value.GrpcCouponProto;
+            options.Address = new Uri(couponProtoApi);
+        }).AddInterceptor<GrpcExceptionInterceptor>();
+
 
         return services;
     }

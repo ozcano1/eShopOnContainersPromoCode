@@ -72,6 +72,19 @@ static_resources:
                 route:
                   auto_host_rewrite: true
                   cluster: basket
+              - name: "pc-short"
+                match:
+                  prefix: "/p/"
+                route:
+                  auto_host_rewrite: true
+                  prefix_rewrite: "/promocode-api/"
+                  cluster: promocode
+              - name: "pc-long"
+                match:
+                  prefix: "/promocode-api/"
+                route:
+                  auto_host_rewrite: true
+                  cluster: promocode                  
               - name: "agg"
                 match:
                   prefix: "/"
@@ -124,6 +137,14 @@ static_resources:
     - socket_address:
         address: basket-api
         port_value: 80
+  - name: promocode
+    connect_timeout: 0.25s
+    type: strict_dns
+    lb_policy: round_robin
+    hosts:
+    - socket_address:
+        address: promocode-api
+        port_value: 80        
   - name: ordering
     connect_timeout: 0.25s
     type: strict_dns
@@ -140,3 +161,4 @@ static_resources:
     - socket_address:
         address: ordering-signalrhub
         port_value: 80
+

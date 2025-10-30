@@ -54,6 +54,8 @@ env:
       key: webhooksapi_e
     - name: WebhooksWebClient
       key: webhooksweb_e
+    - name: CouponApiClient
+      key: coupon_e
     - name: EnableDevspaces
       key: enableDevspaces
   values:

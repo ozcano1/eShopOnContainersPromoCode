@@ -131,6 +131,7 @@ public class OrderingContextSeed
         {
             OrderStatus.Submitted,
             OrderStatus.AwaitingValidation,
+            OrderStatus.AwaitingCouponValidation,			
             OrderStatus.StockConfirmed,
             OrderStatus.Paid,
             OrderStatus.Shipped,
